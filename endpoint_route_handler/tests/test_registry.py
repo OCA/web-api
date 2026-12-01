@@ -227,3 +227,12 @@ class TestRegistry(TransactionCase):
         self.assertEqual([rule.key for rule in rules], ["route1", "route2", "route3"])
         rules = self.reg.get_rules_by_group("two")
         self.assertEqual([rule.key for rule in rules], ["route5", "route6"])
+
+    def test_route_group_longer_than_32_chars(self):
+        # e.g. what shopfloor_base stores for an app technical name
+        # longer than 18 characters
+        route_group = "shopfloor.app:" + "a_long_technical_name" * 3
+        self.assertGreater(len(route_group), 32)
+        self._make_rules(stop=3, route_group=route_group)
+        rules = self.reg.get_rules_by_group(route_group)
+        self.assertEqual(sorted(rule.key for rule in rules), ["route1", "route2"])
