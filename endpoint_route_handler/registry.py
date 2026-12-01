@@ -172,11 +172,19 @@ class EndpointRegistry:
     def __init__(self, cr):
         self.cr = cr
 
-    def get_rules(self, keys=None, where=None):
-        for row in self._get_rules(keys=keys, where=where):
+    def get_rules(self, keys=None, where=None, where_params=()):
+        for row in self._get_rules(keys=keys, where=where, where_params=where_params):
             yield EndpointRule.from_row(self.cr.dbname, row)
 
-    def _get_rules(self, keys=None, where=None, one=False):
+    def _get_rules(self, keys=None, where=None, one=False, where_params=()):
+        """Read rules from the registry table.
+
+        :param keys: keys of the rules to read, ignored when `where` is given
+        :param where: SQL `WHERE` clause; put its values as `%s` placeholders
+            and pass them in `where_params`, never inside the clause
+        :param one: return only the first row
+        :param where_params: values for the placeholders of `where`
+        """
         query = "SELECT * FROM endpoint_route"
         pargs = ()
         if keys and not where:
@@ -184,6 +192,7 @@ class EndpointRegistry:
             pargs = (tuple(keys),)
         elif where:
             query += " " + where
+            pargs = tuple(where_params)
         self.cr.execute(query, pargs)
         return self.cr.fetchone() if one else self.cr.fetchall()
 
@@ -209,7 +218,7 @@ class EndpointRegistry:
         return query_insert(self.cr, self._table, list(rows_mapping.values()))
 
     def get_rules_by_group(self, group):
-        rules = self.get_rules(where=f"WHERE route_group='{group}'")
+        rules = self.get_rules(where="WHERE route_group = %s", where_params=(group,))
         return rules
 
     def update_rules(self, rules, init=False):
