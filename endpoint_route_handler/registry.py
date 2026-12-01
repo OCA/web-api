@@ -78,7 +78,7 @@ class EndpointRegistry:
         ("opts", "text", ""),
         ("routing", "text", ""),
         ("endpoint_hash", "VARCHAR(32)", ""),
-        ("route_group", "VARCHAR(32)", ""),
+        ("route_group", "VARCHAR", ""),
         ("updated_at", "TIMESTAMP NOT NULL DEFAULT NOW()", ""),
     )
 
