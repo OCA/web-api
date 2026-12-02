@@ -227,3 +227,15 @@ class TestRegistry(TransactionCase):
         self.assertEqual([rule.key for rule in rules], ["route1", "route2", "route3"])
         rules = self.reg.get_rules_by_group("two")
         self.assertEqual([rule.key for rule in rules], ["route5", "route6"])
+
+    def test_get_rule_by_group_is_escaped(self):
+        self._make_rules(stop=3, route_group="customer's app")
+        self._make_rules(start=5, stop=7, route_group="other")
+        rules = self.reg.get_rules_by_group("customer's app")
+        self.assertEqual(sorted(rule.key for rule in rules), ["route1", "route2"])
+        rules = self.reg.get_rules_by_group("x' OR '1'='1")
+        self.assertEqual(
+            list(rules),
+            [],
+            msg="The group name must be passed as a value, not as SQL",
+        )
