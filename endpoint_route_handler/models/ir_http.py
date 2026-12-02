@@ -9,7 +9,7 @@ from itertools import chain
 
 import werkzeug
 
-from odoo import api, http, models
+from odoo import http, models
 from odoo.http.session import SessionExpiredException
 
 from ..registry import EndpointRegistry
@@ -44,10 +44,16 @@ class IrHttp(models.AbstractModel):
             for url in endpoint_rule.routing["routes"]:
                 yield (url, endpoint)
 
-    @api.ormcache("key", "self._endpoint_route_last_version()", cache="routing")
     def routing_map(self, key=None):
-        res = super().routing_map(key=key)
-        return res
+        last_version = self._endpoint_route_last_version()
+        cached_version = getattr(
+            self.env.registry, "_endpoint_route_last_version", None
+        )
+        if cached_version != last_version:
+            if cached_version is not None:
+                self.env.transaction.invalidate_ormcache("routing")
+            self.env.registry._endpoint_route_last_version = last_version
+        return super().routing_map(key=key)
 
     def _endpoint_route_last_version(self):
         return self._get_routing_map_last_version()
