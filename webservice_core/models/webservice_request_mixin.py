@@ -11,7 +11,7 @@ import requests
 from odoo import Command, api, exceptions, fields, models
 from odoo.tools.misc import str2bool
 
-from ..utils import sanitize_url_for_log, sanitize_values_for_log
+from ..utils import is_base_url, sanitize_url_for_log, sanitize_values_for_log
 
 _logger = logging.getLogger(__name__)
 
@@ -354,7 +354,7 @@ class WebserviceRequestMixin(models.AbstractModel):
         # kwarg or endpoint path) can leak the backend credentials to another
         # host. `_compose_url` is also used to build display values, which
         # must never raise or log.
-        if not url.startswith(self._get_base_url()):
+        if not is_base_url(url, self._get_base_url()):
             self._check_absolute_url_allowed(url)
         url_params = url_params or kwargs
         return url.format(**url_params)
@@ -363,7 +363,7 @@ class WebserviceRequestMixin(models.AbstractModel):
         base = self._get_base_url()
         if not url:
             return base
-        if not url.startswith(base):
+        if not is_base_url(url, base):
             if not url.startswith("http"):
                 return f"{base.rstrip('/')}/{url.lstrip('/')}"
             # An absolute url outside the base is returned as is:

@@ -6,6 +6,7 @@
 from odoo.tests.common import BaseCase
 
 from odoo.addons.webservice_core.utils import (
+    is_base_url,
     sanitize_url_for_log,
     sanitize_values_for_log,
 )
@@ -25,3 +26,21 @@ class TestUtils(BaseCase):
         )
         # the original values are left untouched
         self.assertEqual(values["X-Token"], "secret")
+
+    def test_is_base_url(self):
+        """Only urls on the base host and below its path are base urls."""
+        base = "https://api.example.com/v1/"
+        for url in (
+            "https://api.example.com/v1",
+            "https://api.example.com/v1/orders?a=1",
+        ):
+            self.assertTrue(is_base_url(url, base), url)
+        for url in (
+            "https://api.example.com.evil.org/v1/x",
+            "https://api.example.com@evil.org/v1/x",
+            "http://api.example.com/v1/x",
+            "https://api.example.com:8443/v1/x",
+            "https://api.example.com/v10/x",
+            "https://api.example.com/other",
+        ):
+            self.assertFalse(is_base_url(url, base), url)
