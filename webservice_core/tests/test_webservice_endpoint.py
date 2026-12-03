@@ -376,6 +376,16 @@ class TestWebserviceEndpoint(CommonWebService):
         with self.assertRaisesRegex(exceptions.UserError, "absolute URL"):
             self.backend._get_url("https://evil.example.com/steal")
 
+    def test_absolute_url_lookalike_refused(self):
+        """A lookalike of the base URL is refused as any other outside URL."""
+        host = self.url.split("/")[2]
+        for url in (
+            self.url.replace(host, host + ".evil.example.com") + "x",
+            self.url.replace(host, host + "@evil.example.com") + "x",
+        ):
+            with self.assertRaisesRegex(exceptions.UserError, "absolute URL"):
+                self.backend._get_url(url)
+
     def test_absolute_url_inside_base_allowed(self):
         """An absolute URL starting with the base URL is accepted."""
         url = self.url + "orders"
