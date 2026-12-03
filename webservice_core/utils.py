@@ -2,7 +2,7 @@
 # @author Simone Orsi <simahawk@gmail.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
+from urllib.parse import parse_qs, urlencode, urlparse, urlsplit, urlunparse
 
 from requests.auth import AuthBase
 
@@ -60,3 +60,19 @@ def sanitize_values_for_log(values, secret_keys=(), blacklisted_keys=None):
         else v
         for k, v in values.items()
     }
+
+
+def is_base_url(url, base_url):
+    """Tell whether ``url`` targets ``base_url``.
+
+    Scheme and host (including port) must be equal and the path must be the
+    base path or below it. A plain ``startswith`` would accept lookalike urls
+    such as ``https://base.example.com.evil.org`` or
+    ``https://base.example.com@evil.org``.
+    """
+    base = urlsplit(base_url)
+    target = urlsplit(url)
+    if (target.scheme, target.netloc) != (base.scheme, base.netloc):
+        return False
+    base_path = base.path.rstrip("/")
+    return target.path == base_path or target.path.startswith(base_path + "/")
