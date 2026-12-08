@@ -18,6 +18,9 @@ from odoo.addons.rpc_helper.decorator import disable_rpc
 
 from ..exceptions import RequestValidationError
 
+# Snippets build their own responses, e.g. ``Response("ok")``: ``Response`` is
+# exposed to them on purpose, so Odoo's safe_eval must trust the class.
+safe_eval.safe_whitelist.add_class("odoo.http.response.Response")
 hashlib = safe_eval.wrap_module(
     __import__("hashlib"),
     [
@@ -72,7 +75,7 @@ class EndpointMixin(models.AbstractModel):
         default=lambda self: self._default_code_snippet_docs(),
     )
     exec_as_user_id = fields.Many2one(comodel_name="res.users")
-    company_id = fields.Many2one("res.company", string="Company")
+    company_id = fields.Many2one("res.company")
 
     def _selection_exec_mode(self):
         return [("code", "Execute code")]

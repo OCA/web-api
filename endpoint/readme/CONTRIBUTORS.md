@@ -3,3 +3,4 @@
 - Alex Garcia \<<alex@studio73.es>\>
 - [Quartile](https://www.quartile.co):
   - Yoshi Tashiro
+- Jasmin Solanki \<<jasmin.solanki@forgeflow.com>\>

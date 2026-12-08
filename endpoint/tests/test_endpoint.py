@@ -10,7 +10,7 @@ from unittest import mock
 import psycopg2
 import werkzeug
 
-from odoo import exceptions
+from odoo import Command, exceptions
 from odoo.http import Response
 from odoo.tools.misc import mute_logger
 
@@ -123,15 +123,19 @@ class TestEndpoint(CommonEndpoint):
                 "request_content_type": "text/plain",
             }
         )
-        with self.assertRaises(werkzeug.exceptions.UnsupportedMediaType):
-            with self._get_mocked_request(httprequest={"method": "POST"}) as req:
-                endpoint._validate_request(req)
-        with self.assertRaises(werkzeug.exceptions.MethodNotAllowed):
-            with self._get_mocked_request(
+        with (
+            self.assertRaises(werkzeug.exceptions.UnsupportedMediaType),
+            self._get_mocked_request(httprequest={"method": "POST"}) as req,
+        ):
+            endpoint._validate_request(req)
+        with (
+            self.assertRaises(werkzeug.exceptions.MethodNotAllowed),
+            self._get_mocked_request(
                 httprequest={"method": "GET"},
                 extra_headers=[("Content-type", "text/plain")],
-            ) as req:
-                endpoint._validate_request(req)
+            ) as req,
+        ):
+            endpoint._validate_request(req)
 
     @mute_logger("odoo.modules.registry")
     def test_routing(self):
@@ -253,6 +257,53 @@ class TestEndpoint(CommonEndpoint):
     def test_duplicate(self):
         endpoint = self.endpoint.copy()
         self.assertTrue(endpoint.route.endswith("/COPY_FIXME"))
+
+    def test_access(self):
+        """Only system users read endpoints, restricted to their companies."""
+        company_a = self.env.company
+        company_b = self.env["res.company"].create({"name": "Endpoint Company B"})
+        endpoint_a = self.endpoint.copy(
+            {"route": "/demo/a", "company_id": company_a.id}
+        )
+        endpoint_b = self.endpoint.copy(
+            {"route": "/demo/b", "company_id": company_b.id}
+        )
+        admin = self.env["res.users"].create(
+            {
+                "name": "Endpoint admin",
+                "login": "endpoint_admin",
+                "group_ids": [Command.set([self.env.ref("base.group_system").id])],
+                "company_ids": [Command.set([company_a.id, company_b.id])],
+                "company_id": company_a.id,
+            }
+        )
+        employee = self.env["res.users"].create(
+            {
+                "name": "Endpoint employee",
+                "login": "endpoint_employee",
+                "group_ids": [Command.set([self.env.ref("base.group_user").id])],
+            }
+        )
+        endpoints = self.endpoint | endpoint_a | endpoint_b
+        with self.subTest(case="company a only"):
+            visible = (
+                endpoints.with_user(admin)
+                .with_context(allowed_company_ids=company_a.ids)
+                .search([("id", "in", endpoints.ids)])
+            )
+            self.assertEqual(visible, self.endpoint | endpoint_a)
+        with self.subTest(case="both companies"):
+            visible = (
+                endpoints.with_user(admin)
+                .with_context(allowed_company_ids=(company_a | company_b).ids)
+                .search([("id", "in", endpoints.ids)])
+            )
+            self.assertEqual(visible, endpoints)
+        with (
+            self.subTest(case="no system group"),
+            self.assertRaises(exceptions.AccessError),
+        ):
+            endpoints.with_user(employee).read(["name"])
 
     def _json_response(self, result):
         """Render a result through the controller, as a request would."""

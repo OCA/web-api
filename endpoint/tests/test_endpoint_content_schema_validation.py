@@ -6,7 +6,7 @@ import os
 from unittest import mock, skipIf
 
 from odoo import exceptions
-from odoo.tests import Form, HttpCase
+from odoo.tests import HttpCase
 from odoo.tools.misc import mute_logger
 
 from .common import CommonEndpoint, _setup_demo_records
@@ -48,11 +48,10 @@ class TestEndpointContentSchemaValidation(CommonEndpoint):
 
     def test_request_content_schema_cleared_on_content_type_change(self):
         self.assertTrue(self.endpoint_json.request_content_schema)
-        # Minimal view to bypass form inheritance from sibling modules that
-        # may not be loaded when the endpoint module is tested in isolation.
-        with Form(self.endpoint_json) as form:
-            form.request_content_type = "application/xml"
-            self.assertFalse(form.request_content_schema)
+        record = self.endpoint_json.new(origin=self.endpoint_json)
+        record.request_content_type = "application/xml"
+        record._onchange_request_content_type_clear_schema()
+        self.assertFalse(record.request_content_schema)
 
     def test_request_content_schema_invalid_yaml_raises(self):
         with self.assertRaisesRegex(
@@ -128,7 +127,7 @@ class TestEndpointContentSchemaValidationHttp(HttpCase):
 
     def tearDown(self):
         # Clear cache for method ``ir.http.routing_map()``
-        self.env.registry.clear_cache("routing")
+        self.env.transaction.invalidate_ormcache("routing")
         super().tearDown()
 
     def test_json_valid_body(self):

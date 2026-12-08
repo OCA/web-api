@@ -4,9 +4,11 @@
 
 import contextlib
 
-from odoo.tests.common import TransactionCase, tagged
+from odoo import Command
+from odoo.tests.common import tagged
 from odoo.tools import DotDict
 
+from odoo.addons.base.tests.common import BaseCommon
 from odoo.addons.http_routing.tests.common import MockRequest
 
 
@@ -15,7 +17,7 @@ def _setup_demo_records(env):
     demo_user = env["res.users"].search([("login", "=", "demo")], limit=1)
     if not demo_user:
         demo_user = env["res.users"].create(
-            {"login": "demo", "name": "Marc Demo", "group_ids": [(6, 0, [])]}
+            {"login": "demo", "name": "Marc Demo", "group_ids": [Command.set([])]}
         )
     endpoints = env["endpoint.endpoint"]
     endpoints += env["endpoint.endpoint"].create(
@@ -147,7 +149,7 @@ def _setup_demo_records(env):
             "exec_mode": "code",
             "code_snippet": (
                 'result = {"payload": {'
-                '"rule_domain": env["ir.rule"]._compute_domain("res.partner"), '
+                '"rule_domain": env["res.partner"]._access_domain("read"), '
                 '"a_date": datetime.date(2026, 1, 15), '
                 '"a_datetime": datetime.datetime(2026, 1, 15, 10, 30, 0)'
                 "}}"
@@ -158,23 +160,13 @@ def _setup_demo_records(env):
 
 
 @tagged("-at_install", "post_install")
-class CommonEndpoint(TransactionCase):
+class CommonEndpoint(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls._setup_env()
         cls._setup_records()
-
-    @classmethod
-    def _setup_env(cls):
-        cls.env = cls.env(context=cls._setup_context())
-
-    @classmethod
-    def _setup_context(cls):
-        return dict(
-            cls.env.context,
-            tracking_disable=True,
-        )
 
     @classmethod
     def _setup_records(cls):

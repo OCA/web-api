@@ -23,7 +23,7 @@ class EndpointHttpCase(HttpCase):
 
     def tearDown(self):
         # Clear cache for method ``ir.http.routing_map()``
-        self.env.registry.clear_cache("routing")
+        self.env.transaction.invalidate_ormcache("routing")
         super().tearDown()
 
     def test_call1(self):
