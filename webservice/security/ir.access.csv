@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_webservice_backend_edit,webservice_backend edit,webservice.backend,base.group_system,crud,
+rule_webservice_backend_multi_company,webservice_backend multi-company,webservice.backend,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
