@@ -6,7 +6,7 @@
 {
     "name": "WebService",
     "summary": """Defines webservice abstract definition to be used generally""",
-    "version": "19.0.1.4.0",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "development_status": "Production/Stable",
     "maintainers": ["etobella"],
@@ -15,8 +15,7 @@
     "depends": ["component"],
     "external_dependencies": {"python": ["requests-oauthlib", "oauthlib", "responses"]},
     "data": [
-        "security/ir.model.access.csv",
-        "security/ir_rule.xml",
+        "security/ir.access.csv",
         "views/webservice_backend.xml",
     ],
     "demo": [],

@@ -13,7 +13,7 @@ _logger = logging.getLogger(__name__)
 
 class WebserviceBackend(models.Model):
     _name = "webservice.backend"
-    _inherit = ["collection.base"]
+    _inherit = "collection.base"
     _description = "WebService Backend"
 
     name = fields.Char(required=True)
@@ -93,7 +93,7 @@ class WebserviceBackend(models.Model):
             ("application/x-www-form-urlencoded", "Form"),
         ],
     )
-    company_id = fields.Many2one("res.company", string="Company")
+    company_id = fields.Many2one("res.company")
 
     @api.constrains("auth_type")
     def _check_auth_type(self):
@@ -212,8 +212,7 @@ class WebserviceBackend(models.Model):
 
     @api.depends("auth_type", "oauth2_flow")
     def _compute_redirect_url(self):
-        get_param = self.env["ir.config_parameter"].sudo().get_param
-        base_url = get_param("web.base.url")
+        base_url = self.env["ir.config_parameter"].sudo().get_str("web.base.url")
         if base_url.startswith("http://") and not config["test_enable"]:
             _logger.warning(
                 "web.base.url is configured in http. Oauth2 requires using https"
