@@ -350,14 +350,17 @@ class WebserviceRequestMixin(models.AbstractModel):
 
     def _get_url(self, url=None, url_params=None, **kwargs):
         url = self._compose_url(url)
+        url_params = url_params or kwargs
+        url = url.format(**url_params)
         # Only here a request is about to be sent: an explicit `url` (call
         # kwarg or endpoint path) can leak the backend credentials to another
         # host. `_compose_url` is also used to build display values, which
-        # must never raise or log.
-        if not is_base_url(url, self._get_base_url()):
+        # must never raise or log. The check is made on the formatted url:
+        # a placeholder in the host could otherwise point elsewhere.
+        base_url = self._get_base_url().format(**url_params)
+        if not is_base_url(url, base_url):
             self._check_absolute_url_allowed(url)
-        url_params = url_params or kwargs
-        return url.format(**url_params)
+        return url
 
     def _compose_url(self, url=None):
         base = self._get_base_url()
