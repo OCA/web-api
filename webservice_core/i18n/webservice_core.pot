@@ -344,6 +344,14 @@ msgid "Tech Name"
 msgstr ""
 
 #. module: webservice_core
+#. odoo-python
+#: code:addons/webservice_core/models/webservice_request_mixin.py:0
+msgid ""
+"The URL parameters used in the host of the base URL cannot contain URL "
+"delimiters."
+msgstr ""
+
+#. module: webservice_core
 #: model:ir.model.fields,help:webservice_core.field_webservice_header__secret
 #: model:ir.model.fields,help:webservice_core.field_webservice_querystring_param__secret
 msgid ""
