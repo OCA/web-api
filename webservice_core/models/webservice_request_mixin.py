@@ -11,7 +11,12 @@ import requests
 from odoo import Command, api, exceptions, fields, models
 from odoo.tools.misc import str2bool
 
-from ..utils import is_base_url, sanitize_url_for_log, sanitize_values_for_log
+from ..utils import (
+    has_unsafe_host_params,
+    is_base_url,
+    sanitize_url_for_log,
+    sanitize_values_for_log,
+)
 
 _logger = logging.getLogger(__name__)
 
@@ -351,6 +356,13 @@ class WebserviceRequestMixin(models.AbstractModel):
     def _get_url(self, url=None, url_params=None, **kwargs):
         url = self._compose_url(url)
         url_params = url_params or kwargs
+        if has_unsafe_host_params(self._get_base_url(), url_params):
+            raise exceptions.UserError(
+                self.env._(
+                    "The URL parameters used in the host of the base URL "
+                    "cannot contain URL delimiters."
+                )
+            )
         url = url.format(**url_params)
         # Only here a request is about to be sent: an explicit `url` (call
         # kwarg or endpoint path) can leak the backend credentials to another
