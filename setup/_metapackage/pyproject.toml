@@ -1,11 +1,12 @@
 [project]
 name = "odoo-addons-oca-web-api"
-version = "19.0.20260504.0"
+version = "19.0.20261210.0"
 dependencies = [
     "odoo-addon-endpoint==19.0.*",
     "odoo-addon-endpoint_auth_api_key==19.0.*",
     "odoo-addon-endpoint_route_handler==19.0.*",
     "odoo-addon-webservice==19.0.*",
+    "odoo-addon-webservice_core==19.0.*",
     "odoo-addon-webservice_server_env==19.0.*",
 ]
 classifiers=[
