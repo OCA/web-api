@@ -6,6 +6,7 @@
 from odoo.tests.common import BaseCase
 
 from odoo.addons.webservice_core.utils import (
+    has_unsafe_host_params,
     is_base_url,
     sanitize_url_for_log,
     sanitize_values_for_log,
@@ -60,3 +61,15 @@ class TestUtils(BaseCase):
         self.assertFalse(is_base_url("https://api.example.com/V1/x", base))
         self.assertFalse(is_base_url("https://api.example.com:bad/v1/x", base))
         self.assertFalse(is_base_url("/v1/x", base))
+
+    def test_has_unsafe_host_params(self):
+        """Only params in the host that change its target are unsafe."""
+        base = "https://{tenant}.example.com/api/{version}"
+        self.assertFalse(has_unsafe_host_params(base, {"tenant": "acme"}))
+        # path params are not checked here
+        self.assertFalse(
+            has_unsafe_host_params(base, {"tenant": "acme", "version": "a/b"})
+        )
+        for tenant in ("evil.org/#", "evil.org?", "x@evil.org", "evil.org:80", "a b"):
+            self.assertTrue(has_unsafe_host_params(base, {"tenant": tenant}), tenant)
+        self.assertFalse(has_unsafe_host_params("https://a.example.com", {"x": "/"}))

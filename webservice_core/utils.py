@@ -2,6 +2,8 @@
 # @author Simone Orsi <simahawk@gmail.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+import re
+from string import Formatter
 from urllib.parse import parse_qs, urlencode, urlparse, urlsplit, urlunparse
 
 from requests.auth import AuthBase
@@ -91,3 +93,32 @@ def is_base_url(url, base_url):
     base_path = urlsplit(base_url).path.rstrip("/")
     path = urlsplit(url).path
     return path == base_path or path.startswith(base_path + "/")
+
+
+HOST_UNSAFE_CHARS = re.compile(r"[/?#@:\\\s]")
+
+
+def host_placeholder_names(base_url):
+    """Return the names of the ``{placeholders}`` in the host of ``base_url``."""
+    host = urlsplit(base_url).netloc
+    return [name for _lit, name, _spec, _conv in Formatter().parse(host) if name]
+
+
+def has_unsafe_host_params(base_url, url_params):
+    """Tell whether a param filling the host of ``base_url`` changes its target.
+
+    A value such as ``evil.org/#`` in ``https://{tenant}.example.com/`` would
+    make the formatted url point to another host, and still look like the
+    base url once the base is formatted with the same params.
+
+    TODO: values without delimiters (``evil.org``) are not detected when the
+    placeholder is the whole host or the domain (``https://{server}/``), nor
+    when it is outside the host (e.g. the scheme). Closing this needs an
+    allow-list of the hosts a backend can target.
+    """
+    formatter = Formatter()
+    for name in host_placeholder_names(base_url):
+        value = formatter.get_field(name, (), url_params)[0]
+        if HOST_UNSAFE_CHARS.search(str(value)):
+            return True
+    return False
