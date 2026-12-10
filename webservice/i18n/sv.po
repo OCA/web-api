@@ -17,17 +17,6 @@ msgstr ""
 "X-Generator: Weblate 5.15.2\n"
 
 #. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__api_key
-#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__auth_type__api_key
-msgid "API Key"
-msgstr "API-nyckel"
-
-#. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__api_key_header
-msgid "API Key header"
-msgstr "API-nyckel-header"
-
-#. module: webservice
 #: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_audience
 msgid "Audience"
 msgstr "Målgrupp"
@@ -78,26 +67,6 @@ msgid "Client Secret"
 msgstr "Klienthemlighet"
 
 #. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__company_id
-msgid "Company"
-msgstr "Företag"
-
-#. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__content_type
-msgid "Content Type"
-msgstr "Innehållstyp"
-
-#. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__create_uid
-msgid "Created by"
-msgstr "Skapad av"
-
-#. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__create_date
-msgid "Created on"
-msgstr "Skapad den"
-
-#. module: webservice
 #: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__oauth2_client_auth_method__custom_header
 msgid "Custom Authorization header"
 msgstr ""
@@ -106,11 +75,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:webservice.field_webservice_backend__display_name
 msgid "Display Name"
 msgstr "Visningsnamn"
-
-#. module: webservice
-#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__content_type__application/x-www-form-urlencoded
-msgid "Form"
-msgstr "Formulär"
 
 #. module: webservice
 #: model:ir.model.fields,help:webservice.field_webservice_backend__oauth2_client_auth_value
@@ -123,11 +87,6 @@ msgstr ""
 #: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__oauth2_token_method__get
 msgid "GET"
 msgstr ""
-
-#. module: webservice
-#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__protocol__http
-msgid "HTTP Request"
-msgstr "HTTP-förfrågan"
 
 #. module: webservice
 #: model:ir.model.fields,help:webservice.field_webservice_backend__oauth2_token_method
@@ -152,26 +111,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:webservice.field_webservice_backend__id
 msgid "ID"
 msgstr "ID"
-
-#. module: webservice
-#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__content_type__application/json
-msgid "JSON"
-msgstr "JSON"
-
-#. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__write_uid
-msgid "Last Updated by"
-msgstr "Senast uppdaterad av"
-
-#. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__write_date
-msgid "Last Updated on"
-msgstr "Senast uppdaterad den"
-
-#. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__name
-msgid "Name"
-msgstr "Namn"
 
 #. module: webservice
 #: model_terms:ir.ui.view,arch_db:webservice.webservice_backend_form_view
@@ -209,29 +148,9 @@ msgid "POST"
 msgstr ""
 
 #. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__password
-msgid "Password"
-msgstr "Lösenord"
-
-#. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__protocol
-msgid "Protocol"
-msgstr "Protokoll"
-
-#. module: webservice
-#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__auth_type__none
-msgid "Public"
-msgstr "Offentlig"
-
-#. module: webservice
 #: model:ir.model.fields,field_description:webservice.field_webservice_backend__redirect_url
 msgid "Redirect Url"
 msgstr "Omdirigerings-URL"
-
-#. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__tech_name
-msgid "Tech Name"
-msgstr "Tekniskt namn"
 
 #. module: webservice
 #: model:ir.model.fields,help:webservice.field_webservice_backend__redirect_url
@@ -251,51 +170,14 @@ msgid "Token URL"
 msgstr "Token-URL"
 
 #. module: webservice
-#: model:ir.model.fields,help:webservice.field_webservice_backend__tech_name
-msgid "Unique name for technical purposes. Eg: server env keys."
-msgstr "Unikt namn för tekniska ändamål. T.ex.: servermiljönycklar."
-
-#. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__url
-msgid "Url"
-msgstr "URL"
-
-#. module: webservice
-#: model:ir.model.fields,field_description:webservice.field_webservice_backend__username
-msgid "Username"
-msgstr "Användarnamn"
-
-#. module: webservice
-#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__auth_type__user_pwd
-msgid "Username & password"
-msgstr "Användarnamn och lösenord"
-
-#. module: webservice
 #: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__oauth2_flow__web_application
 msgid "Web Application (Authorization Code Grant)"
 msgstr "Webbapplikation (Authorization Code Grant)"
 
 #. module: webservice
-#: model:ir.actions.act_window,name:webservice.webservice_backend_act_window
 #: model:ir.model,name:webservice.model_webservice_backend
-#: model:ir.ui.menu,name:webservice.webservice_backend_menu
 msgid "WebService Backend"
 msgstr "Webservicebackend"
-
-#. module: webservice
-#. odoo-python
-#: code:addons/webservice/models/webservice_backend.py:0
-msgid ""
-"Webservice '%(name)s' requires '%(auth_type)s' authentication. However, the "
-"following field(s) are not valued: %(fields)s"
-msgstr ""
-"Webservice '%(name)s' kräver '%(auth_type)s'-autentisering. Följande fält "
-"har dock inget värde: %(fields)s"
-
-#. module: webservice
-#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__content_type__application/xml
-msgid "XML"
-msgstr "XML"
 
 #. module: webservice
 #: model:ir.model.fields,help:webservice.field_webservice_backend__oauth2_state
@@ -315,3 +197,73 @@ msgstr "auktoriseringens scope"
 #: model:ir.model.fields,help:webservice.field_webservice_backend__oauth2_token
 msgid "the OAuth2 token (serialized JSON)"
 msgstr "OAuth2-token (serialiserad JSON)"
+
+#~ msgid "API Key"
+#~ msgstr "API-nyckel"
+
+#~ msgid "API Key header"
+#~ msgstr "API-nyckel-header"
+
+#~ msgid "Company"
+#~ msgstr "Företag"
+
+#~ msgid "Content Type"
+#~ msgstr "Innehållstyp"
+
+#~ msgid "Created by"
+#~ msgstr "Skapad av"
+
+#~ msgid "Created on"
+#~ msgstr "Skapad den"
+
+#~ msgid "Form"
+#~ msgstr "Formulär"
+
+#~ msgid "HTTP Request"
+#~ msgstr "HTTP-förfrågan"
+
+#~ msgid "JSON"
+#~ msgstr "JSON"
+
+#~ msgid "Last Updated by"
+#~ msgstr "Senast uppdaterad av"
+
+#~ msgid "Last Updated on"
+#~ msgstr "Senast uppdaterad den"
+
+#~ msgid "Name"
+#~ msgstr "Namn"
+
+#~ msgid "Password"
+#~ msgstr "Lösenord"
+
+#~ msgid "Protocol"
+#~ msgstr "Protokoll"
+
+#~ msgid "Public"
+#~ msgstr "Offentlig"
+
+#~ msgid "Tech Name"
+#~ msgstr "Tekniskt namn"
+
+#~ msgid "Unique name for technical purposes. Eg: server env keys."
+#~ msgstr "Unikt namn för tekniska ändamål. T.ex.: servermiljönycklar."
+
+#~ msgid "Url"
+#~ msgstr "URL"
+
+#~ msgid "Username"
+#~ msgstr "Användarnamn"
+
+#~ msgid "Username & password"
+#~ msgstr "Användarnamn och lösenord"
+
+#~ msgid ""
+#~ "Webservice '%(name)s' requires '%(auth_type)s' authentication. However, "
+#~ "the following field(s) are not valued: %(fields)s"
+#~ msgstr ""
+#~ "Webservice '%(name)s' kräver '%(auth_type)s'-autentisering. Följande fält "
+#~ "har dock inget värde: %(fields)s"
+
+#~ msgid "XML"
+#~ msgstr "XML"

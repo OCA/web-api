@@ -39,7 +39,7 @@
                     name="oauth2_client_secret"
                     invisible="auth_type != 'oauth2' or (oauth2_flow == 'backend_application' and oauth2_client_auth_method != 'client_secret_basic')"
                     required="auth_type == 'oauth2' and (oauth2_flow != 'backend_application' or oauth2_client_auth_method == 'client_secret_basic')"
-                    password="True"
+                    widget="password"
                 />
                 <field
                     name="oauth2_client_auth_header"
@@ -50,7 +50,7 @@
                     name="oauth2_client_auth_value"
                     invisible="auth_type != 'oauth2' or oauth2_flow != 'backend_application' or oauth2_client_auth_method != 'custom_header'"
                     required="auth_type == 'oauth2' and oauth2_flow == 'backend_application' and oauth2_client_auth_method == 'custom_header'"
-                    password="True"
+                    widget="password"
                 />
                 <field
                     name="oauth2_scope"
