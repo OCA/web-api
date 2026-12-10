@@ -74,6 +74,19 @@ msgid ""
 msgstr ""
 
 #. module: webservice_core
+#. odoo-python
+#: code:addons/webservice_core/models/webservice_request_mixin.py:0
+msgid ""
+"Calling an absolute URL outside the configured base URL is not allowed."
+msgstr ""
+
+#. module: webservice_core
+#: model:res.groups,comment:webservice_core.group_webservice_user
+msgid ""
+"Can trigger calls to webservices (without access to their credentials)."
+msgstr ""
+
+#. module: webservice_core
 #: model:ir.model.fields,field_description:webservice_core.field_webservice_backend__company_id
 #: model:ir.model.fields,field_description:webservice_core.field_webservice_endpoint__company_id
 msgid "Company"
@@ -429,6 +442,11 @@ msgstr ""
 #. module: webservice_core
 #: model:ir.model,name:webservice_core.model_webservice_request_mixin
 msgid "Webservice Request Mixin"
+msgstr ""
+
+#. module: webservice_core
+#: model:res.groups,name:webservice_core.group_webservice_user
+msgid "Webservice User"
 msgstr ""
 
 #. module: webservice_core
