@@ -386,6 +386,21 @@ class TestWebserviceEndpoint(CommonWebService):
             with self.assertRaisesRegex(exceptions.UserError, "absolute URL"):
                 self.backend._get_url(url)
 
+    def test_absolute_url_placeholder_in_host_refused(self):
+        """The check applies to the formatted url, not to its template."""
+        self.backend.url = "https://localhost.demo.odoo"
+        with self.assertRaisesRegex(exceptions.UserError, "absolute URL"):
+            self.backend._get_url(
+                "https://localhost.demo.odoo{p}",
+                url_params={"p": ".evil.example.com/x"},
+            )
+        self.assertEqual(
+            self.backend._get_url(
+                "https://localhost.demo.odoo{p}", url_params={"p": "/x"}
+            ),
+            "https://localhost.demo.odoo/x",
+        )
+
     def test_absolute_url_inside_base_allowed(self):
         """An absolute URL starting with the base URL is accepted."""
         url = self.url + "orders"
