@@ -41,6 +41,14 @@ class TestWebServiceOauth2BackendApplication(CommonWebService):
         protocol = self.webservice._get_adapter_protocol()
         self.assertEqual(protocol, "http+oauth2-backend_application")
 
+    def test_adapter_absolute_url_outside_base_refused(self):
+        """The adapter does not send the token to a host outside the base."""
+        adapter = self.webservice._get_adapter()
+        with self.assertRaisesRegex(exceptions.UserError, "absolute URL"):
+            adapter._get_url("https://evil.example.com/steal")
+        self.assertEqual(adapter._get_url("orders"), f"{self.url}orders")
+        self.assertEqual(adapter._get_url(f"{self.url}orders"), f"{self.url}orders")
+
     @responses.activate
     def test_fetch_token(self):
         now = time.time()

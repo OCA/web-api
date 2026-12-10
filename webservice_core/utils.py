@@ -2,7 +2,7 @@
 # @author Simone Orsi <simahawk@gmail.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
+from urllib.parse import parse_qs, urlencode, urlparse, urlsplit, urlunparse
 
 from requests.auth import AuthBase
 
@@ -60,3 +60,34 @@ def sanitize_values_for_log(values, secret_keys=(), blacklisted_keys=None):
         else v
         for k, v in values.items()
     }
+
+
+DEFAULT_PORTS = {"http": 80, "https": 443}
+
+
+def _url_origin(url):
+    """Return a normalized (scheme, user, password, host, port) of ``url``."""
+    parts = urlsplit(url)
+    scheme = parts.scheme.lower()
+    try:
+        port = parts.port or DEFAULT_PORTS.get(scheme)
+    except ValueError:
+        port = None
+    return scheme, parts.username, parts.password, parts.hostname, port
+
+
+def is_base_url(url, base_url):
+    """Tell whether ``url`` targets ``base_url``.
+
+    Scheme, host and port must be equal (case insensitively, and an explicit
+    default port such as ``:443`` is the same as none) and the path must be
+    the base path or below it. A plain ``startswith`` would accept lookalike
+    urls such as ``https://base.example.com.evil.org`` or
+    ``https://base.example.com@evil.org``.
+    """
+    origin = _url_origin(url)
+    if origin != _url_origin(base_url) or not origin[3]:
+        return False
+    base_path = urlsplit(base_url).path.rstrip("/")
+    path = urlsplit(url).path
+    return path == base_path or path.startswith(base_path + "/")

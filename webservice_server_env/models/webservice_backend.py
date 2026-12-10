@@ -3,15 +3,20 @@
 # @author Simone Orsi <simahawk@gmail.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import models
+from odoo import fields, models
 from odoo.tools import mute_logger
 
 from odoo.addons.server_environment.models.server_env_mixin import _partialmethod
+from odoo.addons.webservice_core.models.webservice_request_mixin import SECRET_GROUPS
 
 
 class WebserviceBackend(models.Model):
     _name = "webservice.backend"
     _inherit = ["webservice.backend", "server.env.techname.mixin", "server.env.mixin"]
+
+    # The sparse fields (credentials among them) are stored here: restrict it as
+    # the credentials, or `read(["server_env_defaults"])` would expose them.
+    server_env_defaults = fields.Serialized(groups=SECRET_GROUPS)
 
     @property
     def _server_env_fields(self):
@@ -59,7 +64,11 @@ class WebserviceBackend(models.Model):
 
     def _compute_server_env_field(self, field_name):
         options = self._server_env_fields[field_name]
-        for record in self:
+        # The values are stored in ``server_env_defaults``, restricted to
+        # administrators: reading any env-managed field (e.g. ``url``) as a
+        # Webservice User must not require access to it. The credential fields
+        # keep their own groups.
+        for record in self.sudo():
             if record._server_env_has_key_defined(field_name):
                 record._compute_server_env_from_config(field_name, options)
             else:
