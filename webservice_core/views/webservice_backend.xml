@@ -63,13 +63,13 @@
                             name="password"
                             invisible="auth_type != 'user_pwd'"
                             required="auth_type == 'user_pwd'"
-                            password="True"
+                            widget="password"
                         />
                         <field
                             name="api_key"
                             invisible="auth_type != 'api_key'"
                             required="auth_type == 'api_key'"
-                            password="True"
+                            widget="password"
                         />
                         <field
                             name="api_key_header"
@@ -93,7 +93,7 @@
                                         <field
                                             name="value"
                                             invisible="not secret"
-                                            password="True"
+                                            widget="password"
                                         />
                                     </group>
                                 </form>
@@ -114,7 +114,7 @@
                                         <field
                                             name="value"
                                             invisible="not secret"
-                                            password="True"
+                                            widget="password"
                                         />
                                     </group>
                                 </form>
