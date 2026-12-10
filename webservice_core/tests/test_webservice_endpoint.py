@@ -401,6 +401,16 @@ class TestWebserviceEndpoint(CommonWebService):
             "https://localhost.demo.odoo/x",
         )
 
+    def test_url_params_in_base_host(self):
+        """A param filling the host of the base url cannot change the host."""
+        self.backend.url = "https://{tenant}.demo.odoo/"
+        self.assertEqual(
+            self.backend._get_url("orders", url_params={"tenant": "acme"}),
+            "https://acme.demo.odoo/orders",
+        )
+        with self.assertRaisesRegex(exceptions.UserError, "URL delimiters"):
+            self.backend._get_url("orders", url_params={"tenant": "evil.org/#"})
+
     def test_absolute_url_inside_base_allowed(self):
         """An absolute URL starting with the base URL is accepted."""
         url = self.url + "orders"

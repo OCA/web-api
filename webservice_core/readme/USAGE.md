@@ -36,6 +36,18 @@ tokens, fill them with `url_params`:
 backend.call("get", url_params={"endpoint": "orders"})
 ```
 
+The params filling a placeholder in the host of the backend's URL (e.g.
+`https://{tenant}.example.com/`) cannot contain URL delimiters (`/ ? # @ :`
+or spaces): the call is refused, as such a value would change the target
+host.
+
+This only protects a placeholder used as a label in front of a fixed domain
+(`https://{tenant}.example.com/`). A placeholder that is the whole host or
+the domain (`https://{server}/`, `https://api.{domain}/`) still lets a value
+without delimiters, such as `evil.org`, choose the host, and placeholders
+outside the host (e.g. in the scheme) are not checked: never fill them with
+untrusted values.
+
 **Headers**: pass `headers` to add/override headers for that call; they are
 merged on top of the backend's own static headers (configured in the
 "Headers" tab), `Content-Type` and auth-derived headers (e.g. the API key
