@@ -44,3 +44,19 @@ class TestUtils(BaseCase):
             "https://api.example.com/other",
         ):
             self.assertFalse(is_base_url(url, base), url)
+
+    def test_is_base_url_normalized(self):
+        """Case and an explicit default port do not make a url foreign."""
+        base = "https://api.example.com/v1/"
+        for url in (
+            "HTTPS://API.example.com/v1/x",
+            "https://api.example.com:443/v1/x",
+        ):
+            self.assertTrue(is_base_url(url, base), url)
+        self.assertTrue(
+            is_base_url("http://api.example.com:80/x", "http://api.example.com")
+        )
+        # path stays case sensitive, invalid ports and relative urls are refused
+        self.assertFalse(is_base_url("https://api.example.com/V1/x", base))
+        self.assertFalse(is_base_url("https://api.example.com:bad/v1/x", base))
+        self.assertFalse(is_base_url("/v1/x", base))
