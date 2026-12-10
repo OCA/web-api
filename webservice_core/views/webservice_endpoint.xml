@@ -67,7 +67,7 @@
                                         <field
                                             name="value"
                                             invisible="not secret"
-                                            password="True"
+                                            widget="password"
                                         />
                                     </group>
                                 </form>
@@ -88,7 +88,7 @@
                                         <field
                                             name="value"
                                             invisible="not secret"
-                                            password="True"
+                                            widget="password"
                                         />
                                     </group>
                                 </form>
@@ -111,13 +111,13 @@
                                     name="password"
                                     invisible="not override_auth or auth_type != 'user_pwd'"
                                     required="override_auth and auth_type == 'user_pwd'"
-                                    password="True"
+                                    widget="password"
                                 />
                                 <field
                                     name="api_key"
                                     invisible="not override_auth or auth_type != 'api_key'"
                                     required="override_auth and auth_type == 'api_key'"
-                                    password="True"
+                                    widget="password"
                                 />
                                 <field
                                     name="api_key_header"
