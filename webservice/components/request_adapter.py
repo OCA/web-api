@@ -84,18 +84,8 @@ class BaseRestRequestsAdapter(Component):
         return {self.collection.api_key_header: self.collection.api_key}
 
     def _get_url(self, url=None, url_params=None, **kwargs):
-        if not url:
-            url = self.collection.url
-        elif not url.startswith(self.collection.url):
-            if not url.startswith("http"):
-                url = f"{self.collection.url.rstrip('/')}/{url.lstrip('/')}"
-            else:
-                # TODO: if url is given, we should validate the domain
-                # to avoid abusing a webservice backend for different calls.
-                pass
-
-        url_params = url_params or kwargs
-        return url.format(**url_params)
+        # The backend composes the url and refuses the ones outside its base.
+        return self.collection._get_url(url=url, url_params=url_params, **kwargs)
 
 
 class BackendApplicationOAuth2RestRequestsAdapter(Component):
