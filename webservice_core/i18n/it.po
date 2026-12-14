@@ -80,6 +80,17 @@ msgstr ""
 "prima dell'uso."
 
 #. module: webservice_core
+#. odoo-python
+#: code:addons/webservice_core/models/webservice_request_mixin.py:0
+msgid "Calling an absolute URL outside the configured base URL is not allowed."
+msgstr ""
+
+#. module: webservice_core
+#: model:res.groups,comment:webservice_core.group_webservice_user
+msgid "Can trigger calls to webservices (without access to their credentials)."
+msgstr ""
+
+#. module: webservice_core
 #: model:ir.model.fields,field_description:webservice_core.field_webservice_backend__company_id
 #: model:ir.model.fields,field_description:webservice_core.field_webservice_endpoint__company_id
 msgid "Company"
@@ -123,6 +134,7 @@ msgstr "Descrizione"
 #: model:ir.model.fields,field_description:webservice_core.field_webservice_endpoint__display_name
 #: model:ir.model.fields,field_description:webservice_core.field_webservice_header__display_name
 #: model:ir.model.fields,field_description:webservice_core.field_webservice_querystring_param__display_name
+#: model:ir.model.fields,field_description:webservice_core.field_webservice_request_mixin__display_name
 msgid "Display Name"
 msgstr "Nome visualizzato"
 
@@ -167,11 +179,6 @@ msgid "GET"
 msgstr "GET"
 
 #. module: webservice_core
-#: model_terms:ir.ui.view,arch_db:webservice_core.webservice_endpoint_search_view
-msgid "Group By"
-msgstr "Raggruppa per"
-
-#. module: webservice_core
 #: model:ir.model.fields.selection,name:webservice_core.selection__webservice_backend__protocol__http
 #: model:ir.model.fields.selection,name:webservice_core.selection__webservice_endpoint__protocol__http
 #: model:ir.model.fields.selection,name:webservice_core.selection__webservice_request_mixin__protocol__http
@@ -197,6 +204,7 @@ msgstr "Metodo HTTP"
 #: model:ir.model.fields,field_description:webservice_core.field_webservice_endpoint__id
 #: model:ir.model.fields,field_description:webservice_core.field_webservice_header__id
 #: model:ir.model.fields,field_description:webservice_core.field_webservice_querystring_param__id
+#: model:ir.model.fields,field_description:webservice_core.field_webservice_request_mixin__id
 msgid "ID"
 msgstr "ID"
 
@@ -349,6 +357,14 @@ msgid "Tech Name"
 msgstr "Nome tecnico"
 
 #. module: webservice_core
+#. odoo-python
+#: code:addons/webservice_core/models/webservice_request_mixin.py:0
+msgid ""
+"The URL parameters used in the host of the base URL cannot contain URL "
+"delimiters."
+msgstr ""
+
+#. module: webservice_core
 #: model:ir.model.fields,help:webservice_core.field_webservice_header__secret
 #: model:ir.model.fields,help:webservice_core.field_webservice_querystring_param__secret
 msgid ""
@@ -461,6 +477,11 @@ msgid "Webservice Request Mixin"
 msgstr "Mixin richiesta servizio web"
 
 #. module: webservice_core
+#: model:res.groups,name:webservice_core.group_webservice_user
+msgid "Webservice User"
+msgstr ""
+
+#. module: webservice_core
 #: model_terms:ir.ui.view,arch_db:webservice_core.webservice_endpoint_form_view
 msgid "What this endpoint is for..."
 msgstr "A cosa serve questo endpoint..."
@@ -476,3 +497,6 @@ msgstr "XML"
 #: model:ir.model.constraint,message:webservice_core.constraint_webservice_backend_tech_name_uniq
 msgid "`tech_name` must be unique!"
 msgstr "`tech_name` deve essere univoco!"
+
+#~ msgid "Group By"
+#~ msgstr "Raggruppa per"
