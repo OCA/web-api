@@ -29,4 +29,4 @@ def migrate(cr, version):
         records._unregister_controllers(clear_cache=False)
         records.filtered("active")._register_controllers(clear_cache=False)
         _logger.info("%s: registered %s routes again", model_name, len(records))
-    env.registry.clear_cache("routing")
+    env.transaction.invalidate_ormcache("routing")

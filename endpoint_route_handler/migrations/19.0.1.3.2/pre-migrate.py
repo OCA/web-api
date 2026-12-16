@@ -16,5 +16,5 @@ def migrate(cr, version):
     """
     if not version or not sql.column_exists(cr, "endpoint_route", "route_group"):
         return
-    sql.convert_column(cr, "endpoint_route", "route_group", "VARCHAR")
+    sql.convert_column(cr, "endpoint_route", "route_group", "varchar")
     _logger.info("endpoint_route.route_group: length limit dropped")

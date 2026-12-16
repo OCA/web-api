@@ -4,9 +4,9 @@
 
 from unittest import mock
 
-from odoo import http
+from odoo.http.routing_map import _generate_routing_rules
 from odoo.tests.common import HttpCase, TransactionCase, tagged
-from odoo.tools import mute_logger
+from odoo.tools import config, mute_logger
 
 from odoo.addons.endpoint_route_handler.exceptions import EndpointHandlerNotFound
 from odoo.addons.endpoint_route_handler.registry import EndpointRegistry
@@ -165,7 +165,7 @@ class TestGeneratorHttp(HttpCase, GeneratorMixin):
         # Serves GET `/test_generator/one` and `/test_generator/two`
         rule = cls._make_generator_rule(route="/test_generator", names=("one", "two"))
         cls.reg.update_rules([rule])
-        cls.env.registry.clear_cache("routing")
+        cls.env.transaction.invalidate_ormcache("routing")
 
     def test_generated_routes_served(self):
         """Generated routes are served by the generated endpoint."""
@@ -191,7 +191,7 @@ class TestGeneratorHttp(HttpCase, GeneratorMixin):
         self.reg.update_rules(
             [self._make_generator_rule("gen2", "/gen", names=("one",))]
         )
-        self.env.registry.clear_cache("routing")
+        self.env.transaction.invalidate_ormcache("routing")
         urls = [r.rule for r in self.env["ir.http"].routing_map().iter_rules()]
         self.assertIn("/gen/one", urls)
 
@@ -210,16 +210,17 @@ class TestRouteConflicts(TransactionCase, GeneratorMixin):
     def _installed_modules(self):
         """Installed modules, to build the routing rules."""
         # Not `registry._init_modules`: it can be empty while running tests
-        return sorted(
+        installed = set(
             self.env["ir.module.module"]
             .search([("state", "=", "installed")])
             .mapped("name")
         )
+        return sorted(installed.union(config["server_wide_modules"]))
 
     def _controller_func(self, url):
         """Return the standard controller method serving `url`."""
         converters = self.env["ir.http"]._get_converters()
-        for rule_url, endpoint in http._generate_routing_rules(
+        for rule_url, endpoint in _generate_routing_rules(
             self._installed_modules(), False, converters
         ):
             if rule_url == url:
@@ -258,10 +259,14 @@ class TestRouteConflicts(TransactionCase, GeneratorMixin):
         self.assertEqual(
             [rec.getMessage() for rec in logs.records],
             [
-                "Route /conf/one GET of endpoint rule gen2 "
-                "conflicts w/ endpoint rule gen1: skipped",
-                "Route /conf/two GET of endpoint rule gen2 "
-                "conflicts w/ endpoint rule gen1: skipped",
+                (
+                    "Route /conf/one GET of endpoint rule gen2 "
+                    "conflicts w/ endpoint rule gen1: skipped"
+                ),
+                (
+                    "Route /conf/two GET of endpoint rule gen2 "
+                    "conflicts w/ endpoint rule gen1: skipped"
+                ),
             ],
         )
 
@@ -301,7 +306,9 @@ class TestRouteConflicts(TransactionCase, GeneratorMixin):
         self.assertEqual(
             [rec.getMessage() for rec in logs.records],
             [
-                "Route /web/login GET of endpoint rule gen1 conflicts w/ "
-                f"controller {func.__module__}.{func.__qualname__}: skipped",
+                (
+                    "Route /web/login GET of endpoint rule gen1 conflicts w/ "
+                    f"controller {func.__module__}.{func.__qualname__}: skipped"
+                ),
             ],
         )

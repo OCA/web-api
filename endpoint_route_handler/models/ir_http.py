@@ -1,4 +1,5 @@
 # Copyright 2021 Camptocamp SA
+# Copyright 2026 Open2S (<https://www.open2s.com>)
 # @author: Simone Orsi <simone.orsi@camptocamp.com>
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
@@ -6,7 +7,8 @@ import logging
 
 import werkzeug
 
-from odoo import http, models, tools
+from odoo import http, models
+from odoo.http.session import SessionExpiredException
 
 from ..registry import EndpointRegistry
 from ..utils import RouteConflictTracker, controller_owner, rule_owner
@@ -18,7 +20,12 @@ class IrHttp(models.AbstractModel):
     _inherit = "ir.http"
 
     def _endpoint_route_registry(self, cr=None):
-        return EndpointRegistry.registry_for(cr or self.env.cr)
+        if cr:
+            return EndpointRegistry.registry_for(cr)
+        request_env = getattr(http.request, "env", None) if http.request else None
+        if request_env:
+            return EndpointRegistry.registry_for(request_env.cr)
+        return EndpointRegistry.registry_for(self.env.cr)
 
     def _generate_routing_rules(self, modules, converters):
         """Inject custom endpoint rules, skipping the conflicting ones.
@@ -70,10 +77,16 @@ class IrHttp(models.AbstractModel):
             for url, endpoint in rules:
                 yield endpoint_rule, url, endpoint
 
-    @tools.ormcache("key", "self._endpoint_route_last_version()", cache="routing")
     def routing_map(self, key=None):
-        res = super().routing_map(key=key)
-        return res
+        last_version = self._endpoint_route_last_version()
+        cached_version = getattr(
+            self.env.registry, "_endpoint_route_last_version", None
+        )
+        if cached_version != last_version:
+            if cached_version is not None:
+                self.env.transaction.invalidate_ormcache("routing")
+            self.env.registry._endpoint_route_last_version = last_version
+        return super().routing_map(key=key)
 
     def _endpoint_route_last_version(self):
         return self._get_routing_map_last_version()
@@ -82,7 +95,7 @@ class IrHttp(models.AbstractModel):
         return self._endpoint_route_registry().last_version()
 
     @classmethod
-    def _auth_method_user_endpoint(cls):
+    def _auth_method_user_endpoint(cls, routing=None):
         """Special method for user auth which raises Unauthorized when needed.
 
         If you get an HTTP request (instead of a JSON one),
@@ -95,6 +108,9 @@ class IrHttp(models.AbstractModel):
         a proper exception is raised.
         """
         try:
-            cls._auth_method_user()
-        except http.SessionExpiredException as err:
+            if routing is not None:
+                cls._auth_method_user(routing)
+            else:
+                cls._auth_method_user({"auth": "user"})
+        except SessionExpiredException as err:
             raise werkzeug.exceptions.Unauthorized() from err

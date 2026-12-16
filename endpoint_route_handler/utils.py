@@ -8,7 +8,7 @@ import hashlib
 import importlib
 import json
 
-from odoo import http
+from odoo.http.dispatcher import _dispatchers
 
 from .exceptions import EndpointHandlerNotFound
 
@@ -39,7 +39,7 @@ def make_endpoint(func, routing, pargs=(), kwargs=None):
     routing = dict(ROUTING_DEFAULTS, **routing)
     if not routing.get("routes"):
         raise ValueError(f"No route defined for {func}")
-    if routing["type"] not in http._dispatchers:
+    if routing["type"] not in _dispatchers:
         raise ValueError(f"Unknown routing type `{routing['type']}` for {func}")
     endpoint.routing = routing
     return endpoint
