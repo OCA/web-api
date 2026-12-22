@@ -23,10 +23,7 @@ CONTENT_ONLY_COMPAT_PARAM = "webservice.request_content_only"
 
 class WebserviceBackend(models.Model):
     _name = "webservice.backend"
-    _inherit = [
-        "webservice.backend",
-        "collection.base",
-    ]
+    _inherit = ("webservice.backend", "collection.base")
 
     auth_type = fields.Selection(
         selection_add=[("oauth2", "OAuth2")],
@@ -208,8 +205,8 @@ class WebserviceBackend(models.Model):
 
         See ``CONTENT_ONLY_COMPAT_PARAM``.
         """
-        content_only = bool(
-            self.env["ir.config_parameter"].sudo().get_param(CONTENT_ONLY_COMPAT_PARAM)
+        content_only = (
+            self.env["ir.config_parameter"].sudo().get_bool(CONTENT_ONLY_COMPAT_PARAM)
         )
         if content_only:
             _logger.warning(
@@ -230,8 +227,7 @@ class WebserviceBackend(models.Model):
 
     @api.depends("auth_type", "oauth2_flow")
     def _compute_redirect_url(self):
-        get_param = self.env["ir.config_parameter"].sudo().get_param
-        base_url = get_param("web.base.url")
+        base_url = self.env["ir.config_parameter"].sudo().get_str("web.base.url")
         if base_url.startswith("http://") and not config["test_enable"]:
             _logger.warning(
                 "web.base.url is configured in http. Oauth2 requires using https"

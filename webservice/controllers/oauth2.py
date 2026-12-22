@@ -45,19 +45,20 @@ class OAuth2Controller(http.Controller):
         uid = request.session.uid
         user = request.env["res.users"].sudo().browse(uid)
         cids = request.httprequest.cookies.get("cids", str(user.company_id.id))
-        cids = [int(cid) for cid in cids.split(",")]
+        cids = [int(cid) for cid in cids.split("-")]
         record_action = backend._get_access_action()
         url_params = {
             "model": backend._name,
             "id": backend.id,
             "active_id": backend.id,
-            "action": record_action.get("id"),
         }
+        if record_action.get("id"):
+            url_params["action"] = record_action["id"]
         view_id = backend.get_formview_id()
         if view_id:
             url_params["view_id"] = view_id
 
         if cids:
-            url_params["cids"] = ",".join([str(cid) for cid in cids])
+            url_params["cids"] = "-".join([str(cid) for cid in cids])
         url = f"/web?#{urlencode(url_params)}"
         return request.redirect(url)

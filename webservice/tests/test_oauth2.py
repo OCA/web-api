@@ -4,13 +4,15 @@
 import base64
 import json
 import time
-from urllib.parse import quote
+from unittest import mock
+from urllib.parse import parse_qs, quote, urlparse
 
 import responses
 from oauthlib.oauth2.rfc6749.errors import InvalidGrantError
 
 from odoo import exceptions
 
+from ..controllers.oauth2 import OAuth2Controller
 from .common import CommonWebService, mock_cursor
 
 
@@ -342,6 +344,44 @@ class TestWebServiceOauth2WebApplication(CommonWebService):
     def test_get_adapter_protocol(self):
         protocol = self.webservice._get_adapter_protocol()
         self.assertEqual(protocol, "http+oauth2-web_application")
+
+    def test_redirect_controller_lands_on_backend_form(self):
+        company = self.env.company
+        other_company = self.env["res.company"].create({"name": "Other company"})
+        adapter = mock.Mock()
+        adapter._fetch_token_from_authorization.return_value = {"access_token": "t"}
+        request = mock.Mock(env=self.env)
+        request.session.uid = self.env.uid
+        request.redirect = lambda url: url
+        for cookies, cids in (
+            ({}, str(self.env.user.company_id.id)),
+            (
+                {"cids": f"{company.id}-{other_company.id}"},
+                f"{company.id}-{other_company.id}",
+            ),
+        ):
+            with self.subTest(cookies=cookies):
+                self.webservice.oauth2_state = "some_state"
+                request.httprequest.cookies = cookies
+                with (
+                    mock.patch(
+                        "odoo.addons.webservice.controllers.oauth2.request", request
+                    ),
+                    mock.patch.object(
+                        type(self.webservice), "_get_adapter", return_value=adapter
+                    ),
+                ):
+                    response = OAuth2Controller().redirect(
+                        self.webservice.id, state="some_state", code="some_code"
+                    )
+                token = json.loads(self.webservice.oauth2_token)
+                self.assertEqual(token["access_token"], "t")
+                self.assertFalse(self.webservice.oauth2_state)
+                query = parse_qs(urlparse(response.get_data(as_text=True)).fragment)
+                self.assertEqual(query["model"], ["webservice.backend"])
+                self.assertEqual(query["id"], [str(self.webservice.id)])
+                self.assertEqual(query["cids"], [cids])
+                self.assertNotIn("action", query)
 
     def test_authorization_code(self):
         action = self.webservice.button_authorize()

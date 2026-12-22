@@ -1,10 +1,10 @@
 ## Upgrade from versions prior to 19.0.2.0.1
 
-On upgrade from a version prior to `19.0.2.0.1`, a
-`webservice.request_content_only` system parameter is created automatically
-(see that version's migration script) to preserve the previous default
-behavior of HTTP calls, which returned only the response content instead of
-the full `requests.Response` object.
+Databases upgraded from a version prior to `19.0.2.0.1` have a
+`webservice.request_content_only` system parameter, created by the migration
+script of that version, to preserve the previous default behavior of HTTP
+calls, which returned only the response content instead of the full
+`requests.Response` object.
 
 If your code relies on that implicit default, keep the parameter for now.
 Once it's adapted to use the full response object (see *Usage*), delete the

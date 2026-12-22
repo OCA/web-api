@@ -39,8 +39,8 @@ class TestContentOnlyCompat(CommonWebService):
 
     @responses.activate
     def test_compat_param_restores_content_only(self):
-        self.env["ir.config_parameter"].sudo().set_param(
-            "webservice.request_content_only", "1"
+        self.env["ir.config_parameter"].sudo().set_bool(
+            "webservice.request_content_only", True
         )
         responses.add(responses.GET, self.url, body="{}")
         with self.assertLogs(
