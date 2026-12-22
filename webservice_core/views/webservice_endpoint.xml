@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2026 Camptocamp SA
      @author Simone Orsi <simahawk@gmail.com>
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
-    <record model="ir.ui.view" id="webservice_endpoint_form_view">
+    <record id="webservice_endpoint_form_view" model="ir.ui.view">
         <field name="name">webservice.endpoint.form (in webservice_core)</field>
         <field name="model">webservice.endpoint</field>
         <field name="arch" type="xml">
@@ -136,7 +136,7 @@
         </field>
     </record>
 
-    <record model="ir.ui.view" id="webservice_endpoint_search_view">
+    <record id="webservice_endpoint_search_view" model="ir.ui.view">
         <field name="name">webservice.endpoint.search (in webservice_core)</field>
         <field name="model">webservice.endpoint</field>
         <field name="arch" type="xml">
@@ -160,7 +160,7 @@
         </field>
     </record>
 
-    <record model="ir.ui.view" id="webservice_endpoint_tree_view">
+    <record id="webservice_endpoint_tree_view" model="ir.ui.view">
         <field name="name">webservice.endpoint.tree (in webservice_core)</field>
         <field name="model">webservice.endpoint</field>
         <field name="arch" type="xml">
@@ -180,7 +180,7 @@
         </field>
     </record>
 
-    <record model="ir.actions.act_window" id="webservice_endpoint_act_window">
+    <record id="webservice_endpoint_act_window" model="ir.actions.act_window">
         <field name="name">WebService Endpoint</field>
         <field name="res_model">webservice.endpoint</field>
         <field name="view_mode">list,form</field>
@@ -188,7 +188,7 @@
         <field name="context">{}</field>
     </record>
 
-    <record model="ir.ui.menu" id="webservice_endpoint_menu">
+    <record id="webservice_endpoint_menu" model="ir.ui.menu">
         <field name="name">WebService Endpoint</field>
         <field name="parent_id" ref="base.menu_custom" />
         <field name="action" ref="webservice_endpoint_act_window" />
