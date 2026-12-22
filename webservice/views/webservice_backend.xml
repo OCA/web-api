@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2020 Creu Blanca
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="webservice_backend_form_view" model="ir.ui.view">
+        <field name="name">webservice.backend.form (oauth2, in webservice)</field>
+        <field name="model">webservice.backend</field>
+        <field name="inherit_id" ref="webservice_core.webservice_backend_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    type="object"
+                    name="button_authorize"
+                    string="OAuth Authorize"
+                    invisible="auth_type != 'oauth2' or oauth2_flow != 'web_application'"
+                />
+            </xpath>
+            <xpath expr="//field[@name='api_key_header']" position="after">
+                <field
+                    name="oauth2_flow"
+                    invisible="auth_type != 'oauth2'"
+                    required="auth_type == 'oauth2'"
+                />
+                <field
+                    name="redirect_url"
+                    invisible="auth_type != 'oauth2' or oauth2_flow != 'web_application'"
+                />
+                <field
+                    name="oauth2_client_auth_method"
+                    invisible="auth_type != 'oauth2' or oauth2_flow != 'backend_application'"
+                    widget="radio"
+                />
+                <field
+                    name="oauth2_clientid"
+                    invisible="auth_type != 'oauth2' or (oauth2_flow == 'backend_application' and oauth2_client_auth_method != 'client_secret_basic')"
+                    required="auth_type == 'oauth2' and (oauth2_flow != 'backend_application' or oauth2_client_auth_method == 'client_secret_basic')"
+                />
+                <field
+                    name="oauth2_client_secret"
+                    invisible="auth_type != 'oauth2' or (oauth2_flow == 'backend_application' and oauth2_client_auth_method != 'client_secret_basic')"
+                    required="auth_type == 'oauth2' and (oauth2_flow != 'backend_application' or oauth2_client_auth_method == 'client_secret_basic')"
+                    widget="password"
+                />
+                <field
+                    name="oauth2_client_auth_header"
+                    invisible="auth_type != 'oauth2' or oauth2_flow != 'backend_application' or oauth2_client_auth_method != 'custom_header'"
+                    required="auth_type == 'oauth2' and oauth2_flow == 'backend_application' and oauth2_client_auth_method == 'custom_header'"
+                />
+                <field
+                    name="oauth2_client_auth_value"
+                    invisible="auth_type != 'oauth2' or oauth2_flow != 'backend_application' or oauth2_client_auth_method != 'custom_header'"
+                    required="auth_type == 'oauth2' and oauth2_flow == 'backend_application' and oauth2_client_auth_method == 'custom_header'"
+                    widget="password"
+                />
+                <field
+                    name="oauth2_scope"
+                    invisible="auth_type != 'oauth2' or oauth2_flow != 'web_application'"
+                    required="auth_type == 'oauth2' and oauth2_flow == 'web_application'"
+                />
+                <field
+                    name="oauth2_authorization_url"
+                    invisible="auth_type != 'oauth2' or oauth2_flow != 'web_application'"
+                    required="auth_type == 'oauth2' and oauth2_flow == 'web_application'"
+                />
+                <field
+                    name="oauth2_token_url"
+                    invisible="auth_type != 'oauth2'"
+                    required="auth_type == 'oauth2'"
+                />
+                <field
+                    name="oauth2_token_method"
+                    invisible="auth_type != 'oauth2' or oauth2_flow != 'backend_application'"
+                    widget="radio"
+                    options="{'horizontal': true}"
+                />
+                <field name="oauth2_audience" invisible="auth_type != 'oauth2'" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

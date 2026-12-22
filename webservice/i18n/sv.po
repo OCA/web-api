@@ -1,0 +1,269 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* webservice
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-07-08 16:46+0000\n"
+"Last-Translator: Laura V <laura.valls@forgeflow.com>\n"
+"Language-Team: none\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.15.2\n"
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_audience
+msgid "Audience"
+msgstr "Målgrupp"
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__auth_type
+msgid "Auth Type"
+msgstr "Autentiseringstyp"
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_authorization_url
+msgid "Authorization URL"
+msgstr "Auktoriserings-URL"
+
+#. module: webservice
+#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__oauth2_flow__backend_application
+msgid "Backend Application (Client Credentials Grant)"
+msgstr "Backend-applikation (Client Credentials Grant)"
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_client_auth_header
+msgid "Client Auth Header"
+msgstr ""
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_client_auth_value
+msgid "Client Auth Header Value"
+msgstr ""
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_client_auth_method
+msgid "Client Authentication"
+msgstr ""
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_clientid
+msgid "Client ID"
+msgstr "Klient-ID"
+
+#. module: webservice
+#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__oauth2_client_auth_method__client_secret_basic
+msgid "Client ID & Secret (HTTP Basic)"
+msgstr ""
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_client_secret
+msgid "Client Secret"
+msgstr "Klienthemlighet"
+
+#. module: webservice
+#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__oauth2_client_auth_method__custom_header
+msgid "Custom Authorization header"
+msgstr ""
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: webservice
+#: model:ir.model.fields,help:webservice.field_webservice_backend__oauth2_client_auth_value
+msgid ""
+"Full, static header value sent to the token endpoint when the client "
+"authentication method is a custom Authorization header (e.g. 'SSWS <token>')."
+msgstr ""
+
+#. module: webservice
+#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__oauth2_token_method__get
+msgid "GET"
+msgstr ""
+
+#. module: webservice
+#: model:ir.model.fields,help:webservice.field_webservice_backend__oauth2_token_method
+msgid ""
+"HTTP method used to request the token from the token endpoint. Most "
+"providers use POST; some expose the token endpoint as GET."
+msgstr ""
+
+#. module: webservice
+#: model:ir.model.fields,help:webservice.field_webservice_backend__oauth2_client_auth_header
+msgid ""
+"Header name used to send the client credentials when the client "
+"authentication method is a custom Authorization header."
+msgstr ""
+
+#. module: webservice
+#: model:ir.model.fields,help:webservice.field_webservice_backend__oauth2_client_auth_method
+msgid "How the client credentials are presented to the token endpoint."
+msgstr ""
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__id
+msgid "ID"
+msgstr "ID"
+
+#. module: webservice
+#: model_terms:ir.ui.view,arch_db:webservice.webservice_backend_form_view
+msgid "OAuth Authorize"
+msgstr "OAuth-auktorisering"
+
+#. module: webservice
+#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__auth_type__oauth2
+msgid "OAuth2"
+msgstr "OAuth2"
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_flow
+msgid "Oauth2 Flow"
+msgstr "OAuth2-flöde"
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_scope
+msgid "Oauth2 Scope"
+msgstr "OAuth2-scope"
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_state
+msgid "Oauth2 State"
+msgstr "OAuth2-state"
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_token
+msgid "Oauth2 Token"
+msgstr "OAuth2-token"
+
+#. module: webservice
+#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__oauth2_token_method__post
+msgid "POST"
+msgstr ""
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__redirect_url
+msgid "Redirect Url"
+msgstr "Omdirigerings-URL"
+
+#. module: webservice
+#: model:ir.model.fields,help:webservice.field_webservice_backend__redirect_url
+msgid "The redirect URL to be used as part of the OAuth2 authorisation flow"
+msgstr ""
+"Omdirigerings-URL:en som ska användas som en del av OAuth2-"
+"auktoriseringsflödet"
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_token_method
+msgid "Token Request Method"
+msgstr ""
+
+#. module: webservice
+#: model:ir.model.fields,field_description:webservice.field_webservice_backend__oauth2_token_url
+msgid "Token URL"
+msgstr "Token-URL"
+
+#. module: webservice
+#: model:ir.model.fields.selection,name:webservice.selection__webservice_backend__oauth2_flow__web_application
+msgid "Web Application (Authorization Code Grant)"
+msgstr "Webbapplikation (Authorization Code Grant)"
+
+#. module: webservice
+#: model:ir.model,name:webservice.model_webservice_backend
+msgid "WebService Backend"
+msgstr "Webservicebackend"
+
+#. module: webservice
+#: model:ir.model.fields,help:webservice.field_webservice_backend__oauth2_state
+msgid ""
+"random key generated when authorization flow starts to ensure that no CSRF "
+"attack happen"
+msgstr ""
+"slumpmässig nyckel som genereras när auktoriseringsflödet startar för att "
+"säkerställa att ingen CSRF-attack sker"
+
+#. module: webservice
+#: model:ir.model.fields,help:webservice.field_webservice_backend__oauth2_scope
+msgid "scope of the the authorization"
+msgstr "auktoriseringens scope"
+
+#. module: webservice
+#: model:ir.model.fields,help:webservice.field_webservice_backend__oauth2_token
+msgid "the OAuth2 token (serialized JSON)"
+msgstr "OAuth2-token (serialiserad JSON)"
+
+#~ msgid "API Key"
+#~ msgstr "API-nyckel"
+
+#~ msgid "API Key header"
+#~ msgstr "API-nyckel-header"
+
+#~ msgid "Company"
+#~ msgstr "Företag"
+
+#~ msgid "Content Type"
+#~ msgstr "Innehållstyp"
+
+#~ msgid "Created by"
+#~ msgstr "Skapad av"
+
+#~ msgid "Created on"
+#~ msgstr "Skapad den"
+
+#~ msgid "Form"
+#~ msgstr "Formulär"
+
+#~ msgid "HTTP Request"
+#~ msgstr "HTTP-förfrågan"
+
+#~ msgid "JSON"
+#~ msgstr "JSON"
+
+#~ msgid "Last Updated by"
+#~ msgstr "Senast uppdaterad av"
+
+#~ msgid "Last Updated on"
+#~ msgstr "Senast uppdaterad den"
+
+#~ msgid "Name"
+#~ msgstr "Namn"
+
+#~ msgid "Password"
+#~ msgstr "Lösenord"
+
+#~ msgid "Protocol"
+#~ msgstr "Protokoll"
+
+#~ msgid "Public"
+#~ msgstr "Offentlig"
+
+#~ msgid "Tech Name"
+#~ msgstr "Tekniskt namn"
+
+#~ msgid "Unique name for technical purposes. Eg: server env keys."
+#~ msgstr "Unikt namn för tekniska ändamål. T.ex.: servermiljönycklar."
+
+#~ msgid "Url"
+#~ msgstr "URL"
+
+#~ msgid "Username"
+#~ msgstr "Användarnamn"
+
+#~ msgid "Username & password"
+#~ msgstr "Användarnamn och lösenord"
+
+#~ msgid ""
+#~ "Webservice '%(name)s' requires '%(auth_type)s' authentication. However, "
+#~ "the following field(s) are not valued: %(fields)s"
+#~ msgstr ""
+#~ "Webservice '%(name)s' kräver '%(auth_type)s'-autentisering. Följande fält "
+#~ "har dock inget värde: %(fields)s"
+
+#~ msgid "XML"
+#~ msgstr "XML"
