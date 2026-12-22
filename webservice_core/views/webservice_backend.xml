@@ -28,7 +28,7 @@
                             type="object"
                             name="action_view_endpoints"
                             class="oe_stat_button"
-                            icon="fa-plug"
+                            icon="power"
                         >
                             <field
                                 name="endpoint_count"

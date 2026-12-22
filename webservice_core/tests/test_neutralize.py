@@ -2,11 +2,13 @@
 # @author Simone Orsi <simone.orsi@camptocamp.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 from odoo.modules import neutralize
-from odoo.tests.common import TransactionCase, tagged
+from odoo.tests.common import tagged
+
+from odoo.addons.base.tests.common import BaseCommon
 
 
 @tagged("post_install", "-at_install")
-class TestNeutralize(TransactionCase):
+class TestNeutralize(BaseCommon):
     """Check the neutralization script on the raw database columns.
 
     The script works at the SQL level, and modules like
@@ -14,6 +16,8 @@ class TestNeutralize(TransactionCase):
     environment instead of the columns, so values are seeded and checked
     with plain SQL.
     """
+
+    _test_user_groups = None
 
     @classmethod
     def setUpClass(cls):
@@ -23,6 +27,7 @@ class TestNeutralize(TransactionCase):
                 "name": "Neutralize me",
                 "tech_name": "neutralize_me",
                 "protocol": "http",
+                "auth_type": "none",
                 "url": "https://production.example.com/api",
             }
         )

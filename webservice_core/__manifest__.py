@@ -6,7 +6,7 @@
 {
     "name": "WebService Core",
     "summary": """Webservice backend & endpoints: auth and call features""",
-    "version": "19.0.2.0.0",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "development_status": "Production/Stable",
     "maintainers": ["simahawk"],
@@ -16,8 +16,7 @@
     "external_dependencies": {"python": ["requests", "openupgradelib"]},
     "data": [
         "security/webservice_groups.xml",
-        "security/ir.model.access.csv",
-        "security/ir_rule.xml",
+        "security/ir.access.csv",
         "views/webservice_backend.xml",
         "views/webservice_endpoint.xml",
     ],

@@ -119,6 +119,33 @@ class TestWebserviceEndpoint(CommonWebService):
         with self.assertRaises(exceptions.AccessError):
             self.backend.with_user(user).call_get()
 
+    @responses.activate
+    def test_call_multi_company(self):
+        """A user only calls the webservices shared or of their own companies."""
+        company = self.env["res.company"].create({"name": "WS Company"})
+        user = new_test_user(
+            self.env,
+            login="ws_company_caller",
+            groups="webservice_core.group_webservice_user",
+            company_id=self.env.company.id,
+            company_ids=[Command.set(self.env.company.ids)],
+        )
+        other_backend = self.backend.copy(
+            {"name": "Other", "tech_name": "other", "company_id": company.id}
+        )
+        other_endpoint = self.endpoint.copy({"backend_id": other_backend.id})
+        own_backend = self.backend.copy(
+            {"name": "Own", "tech_name": "own", "company_id": self.env.company.id}
+        )
+        responses.add(responses.GET, self.url, body="{}")
+        for backend in (self.backend, own_backend):
+            with self.subTest(backend=backend.name):
+                self.assertEqual(backend.with_user(user).call_get().content, b"{}")
+        with self.assertRaises(exceptions.AccessError):
+            other_backend.with_user(user).call_get()
+        with self.assertRaises(exceptions.AccessError):
+            other_endpoint.with_user(user).call()
+
     def test_call_not_available_via_rpc(self):
         """The call methods cannot be triggered via RPC."""
         for model in ("webservice.endpoint", "webservice.backend"):
@@ -287,13 +314,18 @@ class TestWebserviceEndpoint(CommonWebService):
         self.assertEqual(
             logs.output,
             [
-                f"DEBUG:{logger}:WebService: call get () "
-                "{'url': 'orders/{order_id}/status', 'url_params': {'order_id': 42}, "
-                "'content_type': 'application/xml', "
-                "'headers': {'X-Backend-Token': '***', 'X-Token': '***'}, "
-                "'params': {'verbose': '1', 'token': '***'}}",
-                f"INFO:{logger}:get call to "
-                "https://localhost.demo.odoo/orders/42/status",
+                (
+                    f"DEBUG:{logger}:WebService: call get () "
+                    "{'url': 'orders/{order_id}/status', "
+                    "'url_params': {'order_id': 42}, "
+                    "'content_type': 'application/xml', "
+                    "'headers': {'X-Backend-Token': '***', 'X-Token': '***'}, "
+                    "'params': {'verbose': '1', 'token': '***'}}"
+                ),
+                (
+                    f"INFO:{logger}:get call to "
+                    "https://localhost.demo.odoo/orders/42/status"
+                ),
                 f"DEBUG:{logger}:WebService: response: \n<Response [200]>",
             ],
         )
@@ -319,9 +351,11 @@ class TestWebserviceEndpoint(CommonWebService):
         )
 
     def test_display_name_with_path_via_context_no_path(self):
-        endpoint = self.endpoint.copy({"tech_name": "no_path", "path": False})
+        endpoint = self.endpoint.copy(
+            {"name": "No Path", "tech_name": "no_path", "path": False}
+        )
         endpoint = endpoint.with_context(webservice_endpoint_display_path=1)
-        self.assertEqual(endpoint.display_name, "Get Order Status")
+        self.assertEqual(endpoint.display_name, "No Path")
 
     def _get_requests_timeout(self, mocked_request):
         self.assertEqual(mocked_request.call_count, 1)
@@ -354,7 +388,9 @@ class TestWebserviceEndpoint(CommonWebService):
         )
 
     def test_full_url_display_no_path(self):
-        endpoint = self.endpoint.copy({"tech_name": "no_path", "path": False})
+        endpoint = self.endpoint.copy(
+            {"name": "No Path", "tech_name": "no_path", "path": False}
+        )
         self.assertEqual(endpoint.full_url_display, self.url)
 
     def test_full_url_display_updates_with_backend_url(self):
@@ -418,8 +454,8 @@ class TestWebserviceEndpoint(CommonWebService):
 
     def test_absolute_url_outside_base_with_flag(self):
         """The hidden system parameter allows absolute URLs outside the base."""
-        self.env["ir.config_parameter"].sudo().set_param(
-            "webservice.allow_absolute_url", "True"
+        self.env["ir.config_parameter"].sudo().set_bool(
+            "webservice.allow_absolute_url", True
         )
         url = "https://other.example.com/x"
         with self.assertLogs(
@@ -430,9 +466,11 @@ class TestWebserviceEndpoint(CommonWebService):
         self.assertEqual(
             logs.output,
             [
-                "WARNING:odoo.addons.webservice_core.models."
-                "webservice_request_mixin:Absolute URL outside the base allowed "
-                "by the system parameter webservice.allow_absolute_url (insecure, "
-                "backend credentials may be sent to https://other.example.com/x)"
+                (
+                    "WARNING:odoo.addons.webservice_core.models."
+                    "webservice_request_mixin:Absolute URL outside the base allowed "
+                    "by the system parameter webservice.allow_absolute_url (insecure, "
+                    "backend credentials may be sent to https://other.example.com/x)"
+                )
             ],
         )

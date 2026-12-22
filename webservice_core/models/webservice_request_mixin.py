@@ -9,7 +9,7 @@ from contextlib import contextmanager
 import requests
 
 from odoo import Command, api, exceptions, fields, models
-from odoo.tools.misc import str2bool
+from odoo.tools import remove_accents
 
 from ..utils import (
     has_unsafe_host_params,
@@ -179,7 +179,7 @@ class WebserviceRequestMixin(models.AbstractModel):
             vals["tech_name"] = self._normalize_tech_name(vals["name"])
 
     def _normalize_tech_name(self, name):
-        return self.env["ir.http"]._slugify(name).replace("-", "_")
+        return self.env["ir.http"]._slugify(remove_accents(name)).replace("-", "_")
 
     @contextmanager
     def _call_as_superuser(self):
@@ -377,11 +377,10 @@ class WebserviceRequestMixin(models.AbstractModel):
         base = self._get_base_url()
         if not url:
             return base
-        if not is_base_url(url, base):
-            if not url.startswith("http"):
-                return f"{base.rstrip('/')}/{url.lstrip('/')}"
-            # An absolute url outside the base is returned as is:
-            # `_get_url` decides whether it can be called.
+        # An absolute url outside the base is returned as is:
+        # `_get_url` decides whether it can be called.
+        if not is_base_url(url, base) and not url.startswith("http"):
+            return f"{base.rstrip('/')}/{url.lstrip('/')}"
         return url
 
     def _check_absolute_url_allowed(self, url):
@@ -392,8 +391,7 @@ class WebserviceRequestMixin(models.AbstractModel):
         deprecated: to be discarded on migration):
         the error is skipped and a warning is logged on every such call.
         """
-        param = self.env["ir.config_parameter"].sudo().get_param(ALLOW_ABSOLUTE_URL)
-        if str2bool(param, default=False):
+        if self.env["ir.config_parameter"].sudo().get_bool(ALLOW_ABSOLUTE_URL):
             _logger.warning(
                 "Absolute URL outside the base allowed by the system parameter "
                 "%s (insecure, backend credentials may be sent to %s)",

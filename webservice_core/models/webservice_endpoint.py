@@ -19,7 +19,7 @@ class WebserviceEndpoint(models.Model):
     """
 
     _name = "webservice.endpoint"
-    _inherit = ["webservice.request.mixin"]
+    _inherit = "webservice.request.mixin"
     _description = "WebService Endpoint"
 
     name = fields.Char(required=True)

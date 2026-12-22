@@ -11,7 +11,6 @@ from requests import auth
 from requests import exceptions as http_exceptions
 
 from odoo import exceptions
-from odoo.tests import Form
 from odoo.tools.misc import mute_logger
 
 from .common import CommonWebService
@@ -197,8 +196,8 @@ class TestWebService(CommonWebService):
 
     @responses.activate
     def test_web_service_call_args(self):
-        self.env["ir.config_parameter"].sudo().set_param(
-            "webservice.allow_absolute_url", "True"
+        self.env["ir.config_parameter"].sudo().set_bool(
+            "webservice.allow_absolute_url", True
         )
         url = "https://custom.url"
         responses.add(responses.POST, url, body="{}")
@@ -212,10 +211,12 @@ class TestWebService(CommonWebService):
         self.assertEqual(
             logs.output,
             [
-                "WARNING:odoo.addons.webservice_core.models."
-                "webservice_request_mixin:Absolute URL outside the base allowed "
-                "by the system parameter webservice.allow_absolute_url (insecure, "
-                "backend credentials may be sent to https://custom.url)"
+                (
+                    "WARNING:odoo.addons.webservice_core.models."
+                    "webservice_request_mixin:Absolute URL outside the base allowed "
+                    "by the system parameter webservice.allow_absolute_url (insecure, "
+                    "backend credentials may be sent to https://custom.url)"
+                )
             ],
         )
         self.assertEqual(result.content, b"{}")
@@ -252,6 +253,21 @@ class TestWebServiceTechName(CommonWebService):
             }
         )
         self.assertEqual(backend.tech_name, "a_weird_name_plenty_of_cr_p")
+
+    def test_tech_name_on_copy(self):
+        backend = self.env["webservice.backend"].create(
+            {
+                "name": "Copy Me",
+                "protocol": "http",
+                "url": "https://localhost.demo.odoo/",
+                "auth_type": "none",
+            }
+        )
+        duplicate = backend.copy()
+        self.assertEqual(duplicate.name, "Copy Me (copy)")
+        self.assertEqual(duplicate.tech_name, "copy_me_copy")
+        renamed = backend.copy({"name": "Renamed"})
+        self.assertEqual(renamed.tech_name, "renamed")
 
     def test_tech_name_kept_if_already_set_on_create(self):
         backend = self.env["webservice.backend"].create(
@@ -317,19 +333,21 @@ class TestWebServiceTechName(CommonWebService):
             )
 
     def test_tech_name_onchange(self):
-        form = Form(self.env["webservice.backend"])
-        form.name = "Á weird nämë plenty of CR@P!"
-        form.protocol = "http"
-        form.url = "https://localhost.demo.odoo/"
-        form.auth_type = "none"
+        backend = self.env["webservice.backend"].new(
+            {"name": "Á weird nämë plenty of CR@P!"}
+        )
+        backend._onchange_name_for_tech_name()
+        backend._onchange_tech_name()
         # tech name auto generated and normalized
-        self.assertEqual(form.tech_name, "a_weird_name_plenty_of_cr_p")
-        form.tech_name = "better name"
+        self.assertEqual(backend.tech_name, "a_weird_name_plenty_of_cr_p")
+        backend.tech_name = "better name"
+        backend._onchange_tech_name()
         # tech name normalized on change too
-        self.assertEqual(form.tech_name, "better_name")
-        form.name = "WebService renamed"
+        self.assertEqual(backend.tech_name, "better_name")
+        backend.name = "WebService renamed"
+        backend._onchange_name_for_tech_name()
         # name changes no longer affect tech_name once it's set
-        self.assertEqual(form.tech_name, "better_name")
+        self.assertEqual(backend.tech_name, "better_name")
 
 
 class TestWebServiceTimeout(CommonWebService):

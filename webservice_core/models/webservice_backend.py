@@ -8,7 +8,7 @@ from odoo import api, fields, models
 
 class WebserviceBackend(models.Model):
     _name = "webservice.backend"
-    _inherit = ["webservice.request.mixin"]
+    _inherit = "webservice.request.mixin"
     _description = "WebService Backend"
 
     _tech_name_uniq = models.Constraint(
@@ -18,7 +18,7 @@ class WebserviceBackend(models.Model):
 
     name = fields.Char(required=True)
     url = fields.Char(required=True)
-    company_id = fields.Many2one("res.company", string="Company")
+    company_id = fields.Many2one("res.company")
     endpoint_ids = fields.One2many(
         "webservice.endpoint", "backend_id", string="Endpoints"
     )

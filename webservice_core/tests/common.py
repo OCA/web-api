@@ -4,21 +4,14 @@ from urllib.parse import urlparse
 
 from requests import PreparedRequest, Session
 
-from odoo.tests.common import TransactionCase, tagged
+from odoo.tests.common import tagged
+
+from odoo.addons.base.tests.common import BaseCommon
 
 
 @tagged("-at_install", "post_install")
-class CommonWebService(TransactionCase):
-    @classmethod
-    def _setup_context(cls):
-        return dict(
-            cls.env.context,
-            tracking_disable=True,
-        )
-
-    @classmethod
-    def _setup_env(cls):
-        cls.env = cls.env(context=cls._setup_context())
+class CommonWebService(BaseCommon):
+    _test_user_groups = None
 
     @classmethod
     def _setup_records(cls):
@@ -28,7 +21,6 @@ class CommonWebService(TransactionCase):
     def setUpClass(cls):
         cls._super_send = Session.send
         super().setUpClass()
-        cls._setup_env()
         cls._setup_records()
 
     @classmethod

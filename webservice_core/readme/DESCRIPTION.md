@@ -13,3 +13,6 @@ backend URL), static headers, and an optional authentication override, fully
 independent from the backend's. Endpoints are called with ``endpoint.call(...)``;
 calling the backend directly with ``backend.call(method, ...)`` remains fully
 supported.
+
+Duplicating a backend or an endpoint appends " (copy)" to its name, as Odoo
+does for any record, and the technical name is generated from that new name.
