@@ -187,6 +187,34 @@ class TestWebServiceOauth2BackendApplication(CommonWebService):
         self.assertEqual(response.json(), {"ok": True})
 
     @responses.activate
+    def test_endpoint_call_sends_content_type(self):
+        """The content type goes in the headers, `requests` refuses it as argument"""
+        endpoint = self.env["webservice.endpoint"].create(
+            {
+                "name": "OAuth2 endpoint",
+                "tech_name": "oauth2_endpoint",
+                "description": "OAuth2 endpoint",
+                "backend_id": self.webservice.id,
+                "http_method": "post",
+                "path": "endpoint",
+                # Not the one of the backend, which the adapter falls back to
+                "content_type": "application/json",
+            }
+        )
+        responses.add(
+            responses.POST,
+            f"{self.url}oauth2/token",
+            json={"access_token": "cool_token", "token_type": "Bearer"},
+        )
+        responses.add(responses.POST, f"{self.url}endpoint", json={"ok": True})
+
+        with mock_cursor(self.env.cr):
+            response = endpoint.call(data="payload")
+
+        self.assertEqual(response.json(), {"ok": True})
+        self.assertEqual(response.request.headers["Content-Type"], "application/json")
+
+    @responses.activate
     def test_fetch_token_client_secret_basic(self):
         """Client credentials are sent as an HTTP Basic Authorization header.
 

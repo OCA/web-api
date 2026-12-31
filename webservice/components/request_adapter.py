@@ -195,10 +195,13 @@ class BackendApplicationOAuth2RestRequestsAdapter(Component):
     def _request(self, method, url=None, url_params=None, **kwargs):
         url = self._get_url(url=url, url_params=url_params)
         self.collection._pop_deprecated_content_only_kwarg(kwargs)
+        # ``content_type`` is only consumed by ``_get_headers``: it is not a valid
+        # ``requests`` kwarg and must not leak into ``new_kwargs`` below.
+        content_type = kwargs.pop("content_type", False)
         new_kwargs = kwargs.copy()
         new_kwargs.update(
             {
-                "headers": self._get_headers(**kwargs),
+                "headers": self._get_headers(content_type=content_type, **kwargs),
             }
         )
         client = BackendApplicationClient(client_id=self.collection.oauth2_clientid)
